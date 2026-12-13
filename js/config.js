@@ -4,7 +4,7 @@
 export const APP_CONFIG = {
   // Tempel URL Web App Google Apps Script (berakhiran /exec) setelah deploy.
   // Biarkan kosong '' untuk menguji langsung dengan Mode Demo Lokal.
-  GAS_ENDPOINT_URL: '',
+  GAS_ENDPOINT_URL: 'https://script.google.com/macros/s/AKfycbz82MEOqVGIjekiat5AjSWqRnUWQMJlxuqNzKUqrD9PYikbrPItZB4ZrvfJN-NzhGHO/exec',
 
   // Konfigurasi Stale-While-Revalidate Cache (120 detik)
   CACHE_STORAGE_KEY: 'garuda_aspirasi_cache_v1',
