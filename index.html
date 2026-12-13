@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="GARUDA — Ruang Digital Pancasila & Simfoni Nusantara. Eksplorasi sejarah, 5 Sila Pancasila, Kuis Interaktif, dan Dinding Aspirasi Kebangsaan berbasis WebGL."
+  />
+  <meta name="theme-color" content="#0B0F17" />
+  <title>GARUDA — Ruang Digital Pancasila &amp; Simfoni Nusantara</title>
+
+  <!-- Tipografi Brand Nusantara Modern: Maksimal 2 Keluarga Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Design System 3 Lapis & Stylesheet Utama -->
+  <link rel="stylesheet" href="./css/tokens.css" />
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Import Map ES Modules untuk Three.js tanpa build step (GitHub Pages ready) -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#konten-utama">Lewati ke konten utama</a>
+
+  <!-- Navigasi Utama -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand-mark" aria-label="GARUDA — Kembali ke Beranda">
+        <svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <path
+            d="M16 3L20 11L29 9L23 17L26 27L16 22L6 27L9 17L3 9L12 11L16 3Z"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linejoin="round"
+          />
+          <circle cx="16" cy="15.5" r="2.5" fill="currentColor" />
+        </svg>
+        <span class="brand-text">GARUDA</span>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="nav-toggle"
+        aria-controls="nav-menu"
+        aria-expanded="false"
+        aria-label="Buka menu navigasi"
+      >
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <nav class="site-nav" id="nav-menu" aria-label="Navigasi Utama">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#mengenal-indonesia">Mengenal Indonesia</a></li>
+          <li><a class="nav-link" href="#lima-sila">5 Sila Pancasila</a></li>
+          <li><a class="nav-link" href="#kuis-pancasila">Kuis Sila</a></li>
+          <li><a class="nav-link" href="#dinding-aspirasi">Dinding Aspirasi</a></li>
+          <li><a class="nav-link" href="#tentang-kami">Tim Kreator</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="konten-utama">
+    <!-- 1. HERO SECTION — KONSTELASI GARUDA & KEPULAUAN NUSANTARA -->
+    <section class="hero-section" id="beranda" aria-labelledby="hero-title">
+      <div class="hero-canvas-layer" id="hero-webgl-container" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
+      <div class="container hero-safe-zone">
+        <p class="hero-eyebrow">
+          <span class="eyebrow-dot" aria-hidden="true"></span>
+          Ruang Digital Pancasila &amp; Simfoni Nusantara
+        </p>
+
+        <h1 class="hero-title" id="hero-title">
+          Satu Konstelasi.<br />
+          <span class="text-gold">Lima Sila</span> Pemersatu Bangsa.
+        </h1>
+
+        <p class="hero-subtitle">
+          Menyelami akar sejarah kebangsaan, kebijaksanaan filosofis Pancasila, dan denyut
+          aspirasi warga Nusantara dalam satu ruang digital interaktif.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#mengenal-indonesia" class="btn btn-primary">
+            <span>Jelajahi Simfoni Nusantara</span>
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M5 12h14m-6-6 6 6-6 6"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </a>
+        </div>
+
+        <p class="hero-interaction-hint" aria-hidden="true">
+          Gerakkan kursor &amp; gulir halaman untuk menyaksikan transformasi Garuda menjadi gugusan Nusantara
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. SECTION "MENGENAL INDONESIA" (WAJAH NUSANTARA & SEJARAH PANCASILA) -->
+    <section class="section section-indonesia" id="mengenal-indonesia" aria-labelledby="indonesia-title">
+      <div class="ambient-shader-layer" id="ambient-shader-container" aria-hidden="true"></div>
+
+      <div class="container section-content">
+        <header class="section-header">
+          <span class="section-tag">Wajah Nusantara &amp; Akar Historis</span>
+          <h2 class="section-title" id="indonesia-title">Mengenal Indonesia</h2>
+          <p class="section-lead">
+            Membentang di garis khatulistiwa sebagai negara kepulauan terbesar di dunia,
+            Indonesia dipersatukan oleh semboyan <strong>Bhinneka Tunggal Ika</strong> — berbeda-beda
+            tetapi tetap satu jua — yang berakar kuat pada nilai luhur Pancasila.
+          </p>
+        </header>
+
+        <!-- Metrik Geografi & Budaya -->
+        <div class="facts-grid" id="indonesia-facts" role="list" aria-label="Fakta kebinekaan Indonesia"></div>
+
+        <!-- Blok Makna Bhinneka Tunggal Ika & Linimasa Kelahiran Pancasila -->
+        <div class="indonesia-split">
+          <article class="glass-panel philosophy-card">
+            <h3 class="panel-heading">Makna Bhinneka Tunggal Ika</h3>
+            <p class="panel-body">
+              Diambil dari kakawin <em>Sutasoma</em> karya Mpu Tantular pada era Majapahit abad ke-14,
+              semboyan ini menegaskan bahwa keragaman keyakinan, bahasa, adat istiadat, dan bentang
+              geografis bukanlah garis pemisah, melainkan harmoni kekuatan bangsa.
+            </p>
+            <blockquote class="editorial-quote">
+              <p>“Bhinneka tunggal ika tan hana dharma mangrwa.”</p>
+              <cite>— Mpu Tantular, Kakawin Sutasoma</cite>
+            </blockquote>
+            <p class="panel-body">
+              Dalam bingkai Negara Kesatuan Republik Indonesia, Pancasila menjadi bintang penuntun
+              (<em>Leitstar</em>) agar kemajuan teknologi dan dinamika zaman tetap berpijak pada
+              kemanusiaan, persatuan, dan keadilan sosial.
+            </p>
+          </article>
+
+          <div class="timeline-wrapper" aria-labelledby="timeline-heading">
+            <h3 class="panel-heading" id="timeline-heading">Linimasa Lahirnya Pancasila (1945)</h3>
+            <ol class="timeline-list" id="pancasila-timeline"></ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SECTION "EKSPLORASI 5 SILA PANCASILA" -->
+    <section class="section section-sila" id="lima-sila" aria-labelledby="sila-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-tag">Dasar Falsafah Negara</span>
+          <h2 class="section-title" id="sila-title">Eksplorasi 5 Sila Pancasila</h2>
+          <p class="section-lead">
+            Pilih setiap sila untuk menelaah simbol perisai Garuda, makna filosofis mendalam,
+            serta implementasi nyatanya dalam kehidupan masyarakat digital masa kini.
+          </p>
+        </header>
+
+        <div class="sila-grid" id="sila-cards" role="list"></div>
+      </div>
+    </section>
+
+    <!-- 3B. SECTION INTERAKTIF — "KUIS PENGAMALAN 5 SILA PANCASILA" -->
+    <section class="section section-quiz" id="kuis-pancasila" aria-labelledby="quiz-title">
+      <div class="container">
+        <header class="section-header section-header-row">
+          <div>
+            <span class="section-tag">Uji Wawasan &amp; Refleksi Diri</span>
+            <h2 class="section-title" id="quiz-title">Kuis Pengamalan 5 Sila Pancasila</h2>
+            <p class="section-lead">
+              Hadapi lima skenario nyata kehidupan bermasyarakat dan ruang digital. Temukan
+              sejauh mana nilai Pancasila memandu keputusan Anda, lengkap dengan skor dan refleksi.
+            </p>
+          </div>
+
+          <div class="quiz-best-badge" id="quiz-best-badge" aria-live="polite">
+            <span class="quiz-best-label">Skor Terbaik</span>
+            <strong class="quiz-best-value" id="quiz-best-score">—</strong>
+          </div>
+        </header>
+
+        <!-- Kontainer Kuis Dirender Dinamis oleh quizController.js -->
+        <div
+          class="glass-panel quiz-shell"
+          id="quiz-app"
+          aria-live="polite"
+          aria-atomic="false"
+        ></div>
+      </div>
+    </section>
+
+    <!-- 4. SECTION DINAMIS — "DINDING ASPIRASI & JEJAK SILA" -->
+    <section class="section section-aspirasi" id="dinding-aspirasi" aria-labelledby="aspirasi-title">
+      <div class="container">
+        <header class="section-header section-header-row">
+          <div>
+            <span class="section-tag">Partisipasi Publik Real-Time</span>
+            <h2 class="section-title" id="aspirasi-title">Dinding Aspirasi &amp; Jejak Sila</h2>
+            <p class="section-lead">
+              Bagikan refleksi, harapan, dan aksi nyata pengamalan Pancasila dari daerah Anda.
+              Seluruh aspirasi tersinkronisasi secara dinamis melalui Google Spreadsheets.
+            </p>
+          </div>
+
+          <div class="sync-badge" id="sync-status" role="status" aria-live="polite">
+            <span class="sync-dot" aria-hidden="true"></span>
+            <span id="sync-status-text">Memuat data...</span>
+          </div>
+        </header>
+
+        <div class="aspirasi-layout">
+          <!-- Kolom Kiri: Form Aspirasi & Statistik Real-Time -->
+          <div class="aspirasi-sidebar">
+            <form class="glass-panel aspirasi-form" id="aspirasi-form" novalidate>
+              <h3 class="panel-heading">Kirim Jejak Aspirasi Anda</h3>
+
+              <!-- Honeypot Field Anti-Spam (Disembunyikan dari pengguna manusia) -->
+              <div class="hp-field" aria-hidden="true">
+                <label for="hp-website">Biarkan kosong</label>
+                <input type="text" id="hp-website" name="hp" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-nama">Nama Lengkap / Panggilan</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  id="input-nama"
+                  name="nama"
+                  required
+                  minlength="2"
+                  maxlength="60"
+                  placeholder="Contoh: Nadya Pratama"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-daerah">Asal Kota / Provinsi</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  id="input-daerah"
+                  name="daerah"
+                  required
+                  minlength="2"
+                  maxlength="60"
+                  placeholder="Contoh: Medan, Sumatera Utara"
+                  autocomplete="address-level2"
+                />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-sila">Sila Pancasila yang Relevan</label>
+                <select class="form-control" id="input-sila" name="sila" required>
+                  <option value="1">Sila ke-1 — Ketuhanan Yang Maha Esa</option>
+                  <option value="2">Sila ke-2 — Kemanusiaan yang Adil dan Beradab</option>
+                  <option value="3" selected>Sila ke-3 — Persatuan Indonesia</option>
+                  <option value="4">Sila ke-4 — Kerakyatan &amp; Musyawarah</option>
+                  <option value="5">Sila ke-5 — Keadilan Sosial bagi Seluruh Rakyat</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="input-komentar">
+                  Refleksi atau Aspirasi
+                  <span class="char-counter" id="char-counter">0/400</span>
+                </label>
+                <textarea
+                  class="form-control form-textarea"
+                  id="input-komentar"
+                  name="komentar"
+                  rows="4"
+                  required
+                  minlength="5"
+                  maxlength="400"
+                  placeholder="Tuliskan aksi nyata, harapan, atau makna Pancasila bagi Anda hari ini..."
+                ></textarea>
+              </div>
+
+              <div class="form-feedback" id="form-feedback" role="alert" aria-live="assertive"></div>
+
+              <button type="submit" class="btn btn-primary btn-full" id="btn-submit">
+                <span>Kirim ke Dinding Aspirasi</span>
+              </button>
+            </form>
+
+            <!-- Ringkasan Statistik Distribusi Sila -->
+            <section class="glass-panel stats-panel" aria-labelledby="stats-heading">
+              <div class="stats-header">
+                <h3 class="panel-heading" id="stats-heading">Statistik Jejak Sila</h3>
+                <span class="stats-total" id="stats-total">0 Aspirasi</span>
+              </div>
+              <div class="stats-bars" id="stats-bars"></div>
+            </section>
+          </div>
+
+          <!-- Kolom Kanan: Filter & Daftar Komentar -->
+          <div class="aspirasi-feed-col">
+            <div class="feed-toolbar" role="region" aria-label="Filter aspirasi berdasarkan Sila">
+              <div class="filter-chips" id="sila-filters" role="tablist" aria-label="Filter Sila">
+                <button type="button" class="filter-chip is-active" role="tab" aria-selected="true" data-filter="all">
+                  Semua
+                </button>
+                <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="1">Sila 1</button>
+                <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="2">Sila 2</button>
+                <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="3">Sila 3</button>
+                <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="4">Sila 4</button>
+                <button type="button" class="filter-chip" role="tab" aria-selected="false" data-filter="5">Sila 5</button>
+              </div>
+
+              <button type="button" class="btn btn-ghost btn-refresh" id="btn-refresh" aria-label="Segarkan daftar aspirasi">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M21 12a9 9 0 1 1-2.64-6.36M21 3v6h-6"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <span>Segarkan</span>
+              </button>
+            </div>
+
+            <div class="aspirasi-list" id="aspirasi-list" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SECTION "ABOUT" — PROFIL TIM KREATOR WEBSITE -->
+    <section class="section section-about" id="tentang-kami" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-header">
+          <span class="section-tag">Di Balik Layar Karya</span>
+          <h2 class="section-title" id="about-title">Tim Kreator Website</h2>
+          <p class="section-lead">
+            Dibangun dengan semangat kolaborasi dan kecintaan terhadap Indonesia oleh tim kreator
+            yang memadukan rekayasa perangkat lunak modern, estetika desain, dan narasi kebangsaan.
+          </p>
+        </header>
+
+        <div class="team-grid" id="team-grid" role="list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-brand">
+        <strong>GARUDA</strong> — Ruang Digital Pancasila &amp; Simfoni Nusantara
+      </p>
+      <p class="footer-meta">
+        Dirancang oleh Faozan, Mutia, &amp; Shafiqa &middot; Dihosting Statis di GitHub Pages
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
