@@ -1,0 +1,147 @@
+/* ==========================================================================
+   DESIGN TOKEN ARCHITECTURE: PRIMITIVE -> SEMANTIC -> COMPONENT
+   Identitas Brand: Nusantara Modern (Obsidian, Editorial Merah-Putih, Emas Garuda)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     LAYER 1: PRIMITIVE TOKENS (Nilai Dasar — Jangan dipakai langsung di UI)
+     ------------------------------------------------------------------------ */
+  --prim-obsidian-950: #0B0F17;
+  --prim-obsidian-900: #111827;
+  --prim-obsidian-850: #151E2E;
+  --prim-obsidian-800: #1D283D;
+
+  --prim-crimson-700: #991B1B;
+  --prim-crimson-600: #B91C1C;
+  --prim-crimson-500: #DC2626;
+  --prim-crimson-400: #F87171;
+
+  --prim-gold-700: #9A7B1C;
+  --prim-gold-500: #D4AF37;
+  --prim-gold-300: #F3D97D;
+
+  --prim-ivory-50: #F8FAFC;
+  --prim-ivory-200: #CBD5E1;
+  --prim-ivory-400: #94A3B8;
+
+  --prim-emerald-400: #34D399;
+  --prim-emerald-16: rgba(52, 211, 153, 0.16);
+  --prim-amber-400: #FBBF24;
+
+  --prim-glass-dark: rgba(17, 24, 39, 0.72);
+  --prim-glass-elevated: rgba(21, 30, 46, 0.84);
+  --prim-white-06: rgba(248, 250, 252, 0.06);
+  --prim-white-12: rgba(248, 250, 252, 0.12);
+  --prim-white-20: rgba(248, 250, 252, 0.2);
+  --prim-gold-15: rgba(212, 175, 55, 0.15);
+  --prim-gold-35: rgba(212, 175, 55, 0.35);
+  --prim-crimson-18: rgba(220, 38, 38, 0.18);
+
+  /* Skala Tipografi (Maksimal 2 Keluarga Font) */
+  --prim-font-display: 'Cinzel', Georgia, serif;
+  --prim-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Skala Spasi (Kelipatan 4px/8px) */
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-24: 6rem;     /* 96px */
+
+  /* Radius & Elevasi */
+  --prim-radius-sm: 0.5rem;
+  --prim-radius-md: 0.875rem;
+  --prim-radius-lg: 1.25rem;
+  --prim-radius-pill: 9999px;
+
+  --prim-shadow-md: 0 12px 32px rgba(0, 0, 0, 0.38);
+  --prim-shadow-gold: 0 0 28px rgba(212, 175, 55, 0.16);
+
+  /* Durasi & Kurva Gerak */
+  --prim-duration-fast: 160ms;
+  --prim-duration-base: 280ms;
+  --prim-duration-slow: 520ms;
+  --prim-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* ------------------------------------------------------------------------
+     LAYER 2: SEMANTIC TOKENS (Peran Visual & Kontras WCAG AA+)
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--prim-obsidian-950);
+  --bg-surface: var(--prim-obsidian-900);
+  --bg-surface-alt: var(--prim-obsidian-850);
+  --bg-glass: var(--prim-glass-dark);
+  --bg-glass-hover: var(--prim-glass-elevated);
+
+  --text-primary: var(--prim-ivory-50);
+  --text-secondary: var(--prim-ivory-200);
+  --text-muted: var(--prim-ivory-400);
+  --text-on-gold: var(--prim-obsidian-950);
+  --text-accent-gold: var(--prim-gold-300);
+  --text-accent-red: var(--prim-crimson-400);
+
+  --accent-gold: var(--prim-gold-500);
+  --accent-gold-soft: var(--prim-gold-15);
+  --accent-red: var(--prim-crimson-500);
+  --accent-red-soft: var(--prim-crimson-18);
+
+  --border-subtle: var(--prim-white-12);
+  --border-strong: var(--prim-white-20);
+  --border-gold: var(--prim-gold-35);
+
+  --status-success: var(--prim-emerald-400);
+  --status-warning: var(--prim-amber-400);
+  --status-error: var(--prim-crimson-400);
+
+  --focus-ring: 2px solid var(--prim-gold-300);
+  --focus-offset: 3px;
+
+  --font-display: var(--prim-font-display);
+  --font-body: var(--prim-font-sans);
+
+  --container-max: 76rem;
+  --section-gap: clamp(var(--space-16), 8vw, var(--space-24));
+
+  /* ------------------------------------------------------------------------
+     LAYER 3: COMPONENT TOKENS (Spesifikasi Komponen Terukur)
+     ------------------------------------------------------------------------ */
+  --nav-height: 4.5rem;
+  --touch-target-min: 2.75rem; /* 44px standar a11y */
+
+  --btn-radius: var(--prim-radius-pill);
+  --btn-primary-bg: var(--accent-gold);
+  --btn-primary-bg-hover: var(--prim-gold-300);
+  --btn-primary-text: var(--text-on-gold);
+  --btn-ghost-bg: var(--prim-white-06);
+  --btn-ghost-border: var(--border-subtle);
+
+  --card-bg: var(--bg-glass);
+  --card-border: var(--border-subtle);
+  --card-radius: var(--prim-radius-lg);
+  --card-padding: var(--space-6);
+  --card-shadow: var(--prim-shadow-md);
+
+  --input-bg: var(--prim-obsidian-950);
+  --input-border: var(--border-strong);
+  --input-border-focus: var(--accent-gold);
+  --input-radius: var(--prim-radius-sm);
+
+  --meter-track: var(--prim-obsidian-800);
+  --meter-fill-gold: linear-gradient(90deg, var(--prim-crimson-600), var(--prim-gold-500));
+
+  /* Komponen Kuis Interaktif 5 Sila */
+  --quiz-option-bg: var(--btn-ghost-bg);
+  --quiz-option-hover-border: var(--border-gold);
+  --quiz-option-correct-bg: var(--prim-emerald-16);
+  --quiz-option-correct-border: var(--status-success);
+  --quiz-option-wrong-bg: var(--accent-red-soft);
+  --quiz-option-wrong-border: var(--status-error);
+  --quiz-progress-track: var(--meter-track);
+  --quiz-progress-fill: var(--meter-fill-gold);
+}
